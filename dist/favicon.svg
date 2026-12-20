@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0D0D0D"/>
+  <path d="M32 12C27 21 25 28 32 38C39 28 37 21 32 12Z" stroke="#C9A45C" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 38C22 33 17 26 16 20C22 22 27 27 32 38Z" stroke="#C9A45C" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M32 38C42 33 47 26 48 20C42 22 37 27 32 38Z" stroke="#C9A45C" stroke-width="2" stroke-linejoin="round"/>
+  <text x="32" y="55" text-anchor="middle" fill="#F8F4EA" font-family="Georgia, serif" font-size="8.5" letter-spacing="2.4">AYUWA</text>
+</svg>

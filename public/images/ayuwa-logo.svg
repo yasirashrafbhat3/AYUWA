@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" fill="none" role="img" aria-label="AYUWA logo">
+  <g transform="translate(8, 8)">
+    <path d="M28 4C22.5 14 21 22 28 34C35 22 33.5 14 28 4Z" stroke="#C9A45C" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M28 34C17 29 11 21 10 13C17.5 15.5 23 22 28 34Z" stroke="#C9A45C" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M28 34C39 29 45 21 46 13C38.5 15.5 33 22 28 34Z" stroke="#C9A45C" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M12 45H44" stroke="#C9A45C" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="72" y="39" fill="#C9A45C" font-family="Georgia, serif" font-size="26" font-weight="600" letter-spacing="5">AYUWA</text>
+  <text x="73" y="54" fill="#9D8E75" font-family="Inter, sans-serif" font-size="8.5" letter-spacing="2.6">KASHMIR · INDIA</text>
+</svg>
