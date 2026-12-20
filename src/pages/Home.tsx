@@ -8,11 +8,11 @@ export default function Home() {
     <div className="bg-ayuwa-black text-ayuwa-ivory">
       {/* Hero with Live 3D Founder & Saffron Portrait */}
       <section className="relative overflow-hidden border-b border-white/10 bg-ayuwa-black">
-        <div className="pointer-events-auto absolute inset-0 flex justify-end">
+        <div className="pointer-events-auto absolute inset-y-0 right-0 flex w-full items-end justify-end lg:w-[58%]">
           <ParallaxHero3D
-            src="/images/founder-saffron.png"
+            src="/images/founder-saffron-cutout.png"
             alt="AYUWA founder holding AYUWA Premium Kashmiri Saffron"
-            className="h-full w-full opacity-65 lg:w-3/5 lg:opacity-95"
+            className="h-[92%] w-full opacity-95"
           />
         </div>
         <div
@@ -130,7 +130,7 @@ export default function Home() {
 
           <div className="overflow-hidden rounded-2xl border border-ayuwa-gold/25">
             <ParallaxHero3D
-              src="/images/founder-saffron.png"
+              src="/images/founder-saffron-cutout.png"
               alt="AYUWA founder with Kashmiri saffron"
               className="aspect-[4/3] w-full"
             />
