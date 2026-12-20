@@ -177,8 +177,8 @@ export default function Home() {
 
           <div className="relative flex items-center justify-center rounded-3xl border border-ayuwa-gold/25 bg-gradient-to-b from-white/[0.03] to-transparent p-6">
             <ParallaxHero3D
-              src="/images/founder-saffron.png"
-              alt="AYUWA founder with Kashmiri saffron"
+              src="/images/kashmir-craft-collage.jpg"
+              alt="AYUWA Kashmiri heritage, saffron, chinar leaves, samovar, shikara and carpet"
               className="aspect-[4/4] w-full max-w-md"
             />
           </div>
