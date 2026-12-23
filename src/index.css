@@ -1,0 +1,13 @@
+
+/* Luxury Smooth Rendering */
+html {
+  background-color: #12100E;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+video {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
