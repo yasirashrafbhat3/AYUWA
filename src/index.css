@@ -50,3 +50,43 @@ video {
   box-shadow: 0 2px 10px rgba(255, 255, 255, 0.35);
   pointer-events: none;
 }
+
+/* Custom Luxury Selection & Scrollbar */
+::selection {
+  background-color: rgba(197, 160, 89, 0.32);
+  color: #F7F1E5;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #12100E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
+
+/* Soft floating saffron-gold ember glow */
+@keyframes ayuwaGoldDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(12px, -18px, 0);
+    opacity: 0.6;
+  }
+}
+
+.ayuwa-gold-mote {
+  animation: ayuwaGoldDrift 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}

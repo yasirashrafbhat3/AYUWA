@@ -8,6 +8,7 @@ import { CinematicVideoFrame } from '../components/common/CinematicVideoFrame';
 import { KashmirAtmosphere } from '../components/common/KashmirAtmosphere';
 import { ParallaxHero3D } from '../components/common/ParallaxHero3D';
 import { HeritageDivider } from '../components/heritage/HeritageDivider';
+import { OriginClockBar, KashmirSoulSection } from "../components/heritage/KashmirSoulExperience";
 import { HeritageShowcaseStrip } from '../components/heritage/HeritageShowcaseStrip';
 import { KaleenBorder } from '../components/heritage/KaleenBorder';
 import { KashmiriArch } from '../components/heritage/KashmiriArtLibrary';
@@ -130,6 +131,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <OriginClockBar />
 
       <HeritageDivider />
 
@@ -383,6 +386,8 @@ export default function Home() {
 
       <HeritageDivider />
 
+      <KashmirSoulSection />
+
       {/* CHAPTER 8: STAY CONNECTED */}
       <section className="heritage-section bg-[#171411] py-28">
         <div className="heritage-content mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
@@ -417,6 +422,7 @@ export default function Home() {
         </div>
       </section>
 
+      <p className="bg-[#171411] pb-12 text-center font-serif text-sm italic tracking-wide text-[#C5A059]/75">With warmth from Pampore to Bengaluru · Est. 2025</p>
       <KaleenBorder />
     </div>
   );
