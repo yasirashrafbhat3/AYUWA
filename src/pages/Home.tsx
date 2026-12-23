@@ -1,5 +1,5 @@
-import { ArrowRight, Flame, Instagram, Mail, Pause, Play, Sparkles, UtensilsCrossed } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { ArrowRight, Flame, Instagram, Mail, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CinematicVideoFrame } from '../components/common/CinematicVideoFrame';
 import { KashmirAtmosphere } from '../components/common/KashmirAtmosphere';
@@ -12,31 +12,26 @@ import { businessDivisions } from '../data/divisions';
 
 export default function Home() {
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
-  const [heroPlaying, setHeroPlaying] = useState(true);
   const [heroVideoError, setHeroVideoError] = useState(false);
 
-  const toggleHeroVideo = () => {
+  useEffect(() => {
     const el = heroVideoRef.current;
     if (!el || heroVideoError) return;
-    if (el.paused) {
-      el.play().catch(() => {});
-      setHeroPlaying(true);
-    } else {
-      el.pause();
-      setHeroPlaying(false);
-    }
-  };
+    el.muted = true;
+    el.defaultMuted = true;
+    el.playsInline = true;
+    el.play().catch(() => {});
+  }, [heroVideoError]);
 
   return (
-    <div className="relative bg-[#12100E] text-[#F7F1E5]">
+    <div className="relative scroll-smooth bg-[#12100E] text-[#F7F1E5]">
       <KashmirAtmosphere />
 
       {/* Top Kaleen hairline */}
       <KaleenBorder className="relative z-30" />
 
-      {/* CHAPTER 1: FULL-BLEED CINEMATIC HERO WITH PORTRAIT-FRIENDLY SAFFRON BACKGROUND */}
+      {/* CHAPTER 1: FULL-BLEED CINEMATIC HERO — AUTO-PLAYING SAFFRON VIDEO, NO BUTTONS */}
       <section className="heritage-section relative flex min-h-[92vh] items-center overflow-hidden bg-[#12100E]">
-        {/* Blurred ambient backdrop so portrait video fills wide screens seamlessly */}
         <img
           src="/images/kashmir-craft-collage.jpg"
           alt=""
@@ -52,9 +47,10 @@ export default function Home() {
             muted
             loop
             playsInline
-            preload="metadata"
+            preload="auto"
+            disablePictureInPicture
             onError={() => setHeroVideoError(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45 will-change-transform"
           />
         )}
 
@@ -125,16 +121,6 @@ export default function Home() {
               >
                 Our Craft &amp; Origin
               </Link>
-              {!heroVideoError && (
-                <button
-                  type="button"
-                  onClick={toggleHeroVideo}
-                  aria-label={heroPlaying ? 'Pause background saffron video' : 'Play background saffron video'}
-                  className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#C5A059]/35 bg-[#12100E]/60 text-[#C5A059] backdrop-blur-md transition-colors hover:border-[#C5A059] hover:bg-[#C5A059] hover:text-[#12100E]"
-                >
-                  {heroPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-0.5" />}
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -300,8 +286,7 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-md text-sm text-[#F7F1E5]/65">
-              Framed for full-height 9:16 portrait reels so every vertical shot plays cleanly with
-              zero harsh cropping.
+              Smooth, button-free 9:16 portrait reels that play automatically as you scroll.
             </p>
           </div>
 
