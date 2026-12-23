@@ -10,7 +10,6 @@ import { ParallaxHero3D } from '../components/common/ParallaxHero3D';
 import { HeritageDivider } from '../components/heritage/HeritageDivider';
 import { HeritageShowcaseStrip } from '../components/heritage/HeritageShowcaseStrip';
 import { KaleenBorder } from '../components/heritage/KaleenBorder';
-import { SnowBorder, SnowfallOverlay } from '../components/heritage/SnowTheme';
 import { KashmiriArch } from '../components/heritage/KashmiriArtLibrary';
 import { businessDivisions } from '../data/divisions';
 
@@ -34,11 +33,10 @@ export default function Home() {
       <KashmirAtmosphere />
 
       {/* Top Kaleen hairline */}
-      <SnowBorder className="relative z-30 -mb-7 sm:-mb-9" />
+      <div className="relative z-30 h-px w-full bg-gradient-to-r from-transparent via-[#C5A059]/35 to-transparent" aria-hidden="true" />
 
       {/* CHAPTER 1: FULL-BLEED CINEMATIC HERO — AUTO-PLAYING SAFFRON VIDEO, NO BUTTONS */}
       <section className="heritage-section relative flex min-h-[92vh] items-center overflow-hidden bg-[#12100E]">
-        <SnowfallOverlay />
         <img
           src="/images/kashmir-craft-collage.jpg"
           alt=""
@@ -117,7 +115,7 @@ export default function Home() {
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
                 to="/kitchen"
-                className="ayuwa-snow-btn inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-8 py-4 text-sm font-semibold text-[#12100E] shadow-[0_0_30px_rgba(197,160,89,0.3)] transition-all hover:scale-[1.02] hover:bg-[#E6A23C]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#C5A059] px-8 py-4 text-sm font-semibold text-[#12100E] shadow-[0_0_30px_rgba(197,160,89,0.3)] transition-all hover:scale-[1.02] hover:bg-[#E6A23C]"
               >
                 <span>Explore AYUWA Kitchen</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
