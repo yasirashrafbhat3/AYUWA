@@ -11,3 +11,42 @@ video {
   transform: translateZ(0);
   backface-visibility: hidden;
 }
+
+/* Kashmiri Winter Snow Theme */
+@keyframes ayuwaSnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 46vh, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 95vh, 0);
+  }
+}
+
+.ayuwa-snowflake {
+  animation-name: ayuwaSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+  will-change: transform;
+}
+
+.ayuwa-snow-btn {
+  position: relative;
+  overflow: visible;
+}
+
+.ayuwa-snow-btn::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 12%;
+  right: 12%;
+  height: 9px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 236, 245, 0.78) 100%);
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+}
