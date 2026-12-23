@@ -1,6 +1,9 @@
 import { ArrowRight, Flame, Instagram, Mail, Sparkles, UtensilsCrossed } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { SmoothScroll } from "../components/common/SmoothScroll";
+import { ScrollProgress } from "../components/common/ScrollProgress";
+import { WaitlistBar } from "../components/common/WaitlistBar";
 import { CinematicVideoFrame } from '../components/common/CinematicVideoFrame';
 import { KashmirAtmosphere } from '../components/common/KashmirAtmosphere';
 import { ParallaxHero3D } from '../components/common/ParallaxHero3D';
@@ -25,6 +28,8 @@ export default function Home() {
 
   return (
     <div className="relative scroll-smooth bg-[#12100E] text-[#F7F1E5]">
+      <SmoothScroll />
+      <ScrollProgress />
       <KashmirAtmosphere />
 
       {/* Top Kaleen hairline */}
@@ -187,6 +192,8 @@ export default function Home() {
           <div className="flex justify-center lg:col-span-5">
             <CinematicVideoFrame
               src="/videos/kashmiri-wazwan.mp4"
+              shopTo="/kitchen"
+              shopLabel="Shop Kitchen"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Film 01 · Culinary Heritage"
               title="The Royal Kashmiri Wazwan"
@@ -260,6 +267,8 @@ export default function Home() {
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5">
             <CinematicVideoFrame
               src="/videos/kashmiri-pashmina.mp4"
+              shopTo="/pashmina"
+              shopLabel="Shop Pashmina"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Film 02 · Handloom Craft"
               title="Kashmiri Pashmina & Kani Weave"
@@ -293,6 +302,8 @@ export default function Home() {
           <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
             <CinematicVideoFrame
               src="/videos/saffron-harvest.mp4"
+              shopTo="/foods"
+              shopLabel="Shop Saffron"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Pampore"
               title="Saffron Harvest"
@@ -301,6 +312,8 @@ export default function Home() {
             />
             <CinematicVideoFrame
               src="/videos/kahwa-samovar.mp4"
+              shopTo="/foods"
+              shopLabel="Shop Kahwa"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Hospitality"
               title="Samovar & Kahwa"
@@ -309,6 +322,8 @@ export default function Home() {
             />
             <CinematicVideoFrame
               src="/videos/dal-lake-craft.mp4"
+              shopTo="/about"
+              shopLabel="Explore Craft"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Srinagar"
               title="Dal Lake & Craft"
@@ -380,7 +395,8 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[#F7F1E5]/65 sm:text-base">
             Launch dispatches, seasonal Kashmiri drops, and updates straight from Bengaluru.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <WaitlistBar />
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
             <a
               href="https://www.instagram.com/ayuwa.in/"
               target="_blank"
