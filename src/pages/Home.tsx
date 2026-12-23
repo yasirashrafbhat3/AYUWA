@@ -34,14 +34,14 @@ export default function Home() {
       {/* Top Kaleen hairline */}
       <KaleenBorder className="relative z-30" />
 
-      {/* CHAPTER 1: FULL-BLEED CINEMATIC HERO WITH SAFFRON HARVEST BACKGROUND VIDEO */}
+      {/* CHAPTER 1: FULL-BLEED CINEMATIC HERO WITH PORTRAIT-FRIENDLY SAFFRON BACKGROUND */}
       <section className="heritage-section relative flex min-h-[92vh] items-center overflow-hidden bg-[#12100E]">
-        {/* Full-bleed background video (Pampore Saffron Harvest) */}
+        {/* Blurred ambient backdrop so portrait video fills wide screens seamlessly */}
         <img
           src="/images/kashmir-craft-collage.jpg"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-25 blur-[2px]"
+          className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-md"
         />
         {!heroVideoError && (
           <video
@@ -54,7 +54,7 @@ export default function Home() {
             playsInline
             preload="metadata"
             onError={() => setHeroVideoError(true)}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-45"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-40"
           />
         )}
 
@@ -195,21 +195,22 @@ export default function Home() {
 
       <HeritageDivider />
 
-      {/* CHAPTER 3: CINEMATIC FEATURE — KASHMIRI WAZWAN */}
+      {/* CHAPTER 3: PORTRAIT REEL FEATURE — KASHMIRI WAZWAN */}
       <section className="heritage-section bg-[#12100E] py-24 sm:py-32">
-        <div className="heritage-content mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <div className="lg:col-span-7">
+        <div className="heritage-content mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <div className="flex justify-center lg:col-span-5">
             <CinematicVideoFrame
               src="/videos/kashmiri-wazwan.mp4"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Film 01 · Culinary Heritage"
               title="The Royal Kashmiri Wazwan"
-              subtitle="Slow-simmered Rogan Josh, Rista, saffron rice & copper Trami craft"
-              aspectClass="aspect-[16/10]"
+              subtitle="Slow-simmered Rogan Josh, Rista & copper Trami craft"
+              aspectClass="aspect-[9/16]"
+              className="w-full max-w-[360px]"
             />
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-7">
             <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#C5A059]">
               <UtensilsCrossed className="h-4 w-4 text-[#E6A23C]" aria-hidden="true" />
               <span>Phase 1 · Bengaluru</span>
@@ -217,7 +218,7 @@ export default function Home() {
             <h2 className="font-serif text-4xl font-semibold text-[#F7F1E5] sm:text-5xl sm:leading-[1.1]">
               Fire, Copper &amp; <span className="text-[#C5A059]">Saffron Steam</span>
             </h2>
-            <p className="mt-6 text-sm leading-relaxed text-[#F7F1E5]/75 sm:text-base">
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#F7F1E5]/75 sm:text-base">
               True Wazwan is patience measured in hours—hand-pounded spices, slow-reduced stocks,
               and aromatic Kashmiri chili brought directly to modern Bengaluru kitchens.
             </p>
@@ -243,10 +244,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CHAPTER 4: CINEMATIC FEATURE — KASHMIRI PASHMINA & LOOM */}
+      {/* CHAPTER 4: PORTRAIT REEL FEATURE — KASHMIRI PASHMINA & LOOM */}
       <section className="heritage-section bg-[#171411] py-24 sm:py-32">
-        <div className="heritage-content mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
-          <div className="order-2 lg:order-1 lg:col-span-5">
+        <div className="heritage-content mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <div className="order-2 lg:order-1 lg:col-span-7">
             <div className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.24em] text-[#C5A059]">
               <Sparkles className="h-4 w-4 text-[#E6A23C]" aria-hidden="true" />
               <span>Heirloom Textiles</span>
@@ -254,11 +255,11 @@ export default function Home() {
             <h2 className="font-serif text-4xl font-semibold text-[#F7F1E5] sm:text-5xl sm:leading-[1.1]">
               Spun by Hand. <span className="text-[#C5A059]">Woven for Generations.</span>
             </h2>
-            <p className="mt-6 text-sm leading-relaxed text-[#F7F1E5]/75 sm:text-base">
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#F7F1E5]/75 sm:text-base">
               From ultra-fine Changthangi fleece to rhythmic wooden looms and intricate Sozni
               needlework—every AYUWA Pashmina honors the quiet mastery of Srinagar’s artisans.
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-[#C5A059]/20 pt-6">
+            <div className="mt-8 grid max-w-md grid-cols-2 gap-4 border-t border-[#C5A059]/20 pt-6">
               <div>
                 <p className="font-serif text-2xl font-semibold text-[#C5A059]">14–16μm</p>
                 <p className="mt-1 text-[11px] uppercase tracking-wider text-[#F7F1E5]/60">Fine Cashmere Fiber</p>
@@ -270,14 +271,15 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-7">
+          <div className="order-1 flex justify-center lg:order-2 lg:col-span-5">
             <CinematicVideoFrame
               src="/videos/kashmiri-pashmina.mp4"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Film 02 · Handloom Craft"
               title="Kashmiri Pashmina & Kani Weave"
-              subtitle="Wooden looms, fine spinning wheels & timeless Sozni embroidery"
-              aspectClass="aspect-[16/10]"
+              subtitle="Wooden looms, fine spinning wheels & Sozni embroidery"
+              aspectClass="aspect-[9/16]"
+              className="w-full max-w-[360px]"
             />
           </div>
         </div>
@@ -285,7 +287,7 @@ export default function Home() {
 
       <HeritageDivider />
 
-      {/* CHAPTER 5: TRIPTYCH VIDEO GALLERY — THREE MOMENTS OF KASHMIR */}
+      {/* CHAPTER 5: PORTRAIT TRIPTYCH GALLERY — THREE MOMENTS OF KASHMIR */}
       <section className="heritage-section bg-[#12100E] py-24 sm:py-28">
         <div className="heritage-content mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -298,19 +300,19 @@ export default function Home() {
               </h2>
             </div>
             <p className="max-w-md text-sm text-[#F7F1E5]/65">
-              Drop your reels into <code className="text-[#C5A059]">public/videos/</code> to bring
-              every frame to life with full-motion cinema.
+              Framed for full-height 9:16 portrait reels so every vertical shot plays cleanly with
+              zero harsh cropping.
             </p>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
             <CinematicVideoFrame
               src="/videos/saffron-harvest.mp4"
               poster="/images/kashmir-craft-collage.jpg"
               badge="Pampore"
               title="Saffron Harvest"
               subtitle="Autumn dawn in the crocus fields"
-              aspectClass="aspect-[4/5]"
+              aspectClass="aspect-[9/16]"
             />
             <CinematicVideoFrame
               src="/videos/kahwa-samovar.mp4"
@@ -318,7 +320,7 @@ export default function Home() {
               badge="Hospitality"
               title="Samovar & Kahwa"
               subtitle="Crushed almonds, cardamom & saffron"
-              aspectClass="aspect-[4/5]"
+              aspectClass="aspect-[9/16]"
             />
             <CinematicVideoFrame
               src="/videos/dal-lake-craft.mp4"
@@ -326,7 +328,7 @@ export default function Home() {
               badge="Srinagar"
               title="Dal Lake & Craft"
               subtitle="Shikara calm & Pinjrakari woodwork"
-              aspectClass="aspect-[4/5]"
+              aspectClass="aspect-[9/16]"
             />
           </div>
         </div>
