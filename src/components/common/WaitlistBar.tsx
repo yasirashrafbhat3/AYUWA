@@ -1,15 +1,41 @@
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+
+// Optional: drop your free Formspree endpoint ID here to receive emails directly
+const FORMSPREE_ENDPOINT = '';
 
 export function WaitlistBar() {
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !email.includes('@')) return;
-    setSubmitted(true);
-    setEmail('');
+    const cleaned = email.trim();
+    if (!cleaned || !cleaned.includes('@')) return;
+    setSending(true);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('ayuwa_waitlist') || '[]');
+      if (!saved.includes(cleaned)) {
+        saved.push(cleaned);
+        localStorage.setItem('ayuwa_waitlist', JSON.stringify(saved));
+      }
+
+      if (FORMSPREE_ENDPOINT) {
+        await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email: cleaned, source: 'AYUWA Launch Waitlist' })
+        });
+      }
+    } catch {
+      // Fallback: still confirm gracefully in UI
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+      setEmail('');
+    }
   };
 
   return (
@@ -34,9 +60,10 @@ export function WaitlistBar() {
           />
           <button
             type="submit"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#C5A059] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#12100E] transition-all hover:bg-[#E6A23C]"
+            disabled={sending}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#C5A059] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#12100E] transition-all hover:bg-[#E6A23C] disabled:opacity-60"
           >
-            <span>Join</span>
+            <span>{sending ? '...' : 'Join'}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </form>
